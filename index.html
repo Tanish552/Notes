@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="A private notes app that saves your notes locally in your browser.">
+<title>Notes Studio | Your Notes, Your Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b18;--panel:rgba(20,27,49,.74);--line:rgba(255,255,255,.09);--muted:#98a3bd;--text:#f4f7ff;--cyan:#58e6ff;--violet:#a78bfa;--pink:#ff72c6;--green:#61e6b0;--yellow:#ffd27a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 78% 4%,rgba(111,78,210,.17),transparent 32%),radial-gradient(ellipse at 8% 30%,rgba(37,177,212,.10),transparent 28%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.19;background-image:linear-gradient(rgba(151,174,230,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(151,174,230,.09) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 90%);z-index:-1}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+.nav{position:sticky;top:14px;z-index:10;margin:14px auto 0;width:min(1160px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(10,15,32,.82);backdrop-filter:blur(18px);box-shadow:0 12px 40px #0003}
+.brand{font:700 17px "Space Grotesk";letter-spacing:-.5px}.brand span{color:var(--cyan)}.navlinks{display:flex;gap:22px}.navlinks a{color:var(--muted);text-decoration:none;font-size:13px}.navlinks a:hover{color:var(--cyan)}
+.hero{padding:58px 0 30px;display:grid;grid-template-columns:1fr .8fr;align-items:center;gap:25px}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--cyan);font-size:12px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}
+h1,h2,h3{font-family:"Space Grotesk";margin:0}h1{font-size:clamp(39px,6vw,68px);line-height:1.04;letter-spacing:-3px;margin:16px 0}.gradient{background:linear-gradient(100deg,var(--cyan),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:580px;color:var(--muted);line-height:1.8}
+.hero-art{height:235px;display:grid;place-items:center;position:relative}.note-orb{width:175px;height:175px;border-radius:48px;transform:rotate(-10deg);background:linear-gradient(145deg,#58e6ff,#8c7bf0 55%,#ff72c6);box-shadow:0 0 55px #58e6ff44,0 25px 70px #0008;display:grid;place-items:center;font-size:76px;animation:float 6s ease-in-out infinite}.note-orb:after{content:"";position:absolute;inset:-18px;border:1px solid #a78bfa55;border-radius:54px;transform:rotate(0)}@keyframes float{50%{transform:translateY(-12px) rotate(-3deg)}}
+.glass{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:20px;box-shadow:0 18px 50px #0002}.section-title{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:28px 0 16px}.section-title h2{font-size:24px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;align-items:center;margin:18px 0 16px}.search{flex:1;min-width:0;position:relative}.search input{width:100%;border:1px solid var(--line);background:#0c1226;color:var(--text);border-radius:12px;padding:13px 15px;outline:none}.search input:focus,.editor input:focus,.editor textarea:focus,.editor select:focus{border-color:#58e6ff99;box-shadow:0 0 0 3px #58e6ff12}.btn{border:0;border-radius:11px;padding:12px 16px;font-weight:700;color:#07101e;background:linear-gradient(100deg,var(--cyan),#9e9aff);transition:transform .2s,filter .2s;white-space:nowrap}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{background:#ffffff0b;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#ff7d9818;color:#ff9bad;border:1px solid #ff7d9833}
+.workspace{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}.sidebar{padding:18px;position:sticky;top:88px}.side-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.side-head h3{font-size:16px}.count{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 8px;border-radius:20px}.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.filter{border:1px solid var(--line);background:#ffffff06;color:var(--muted);border-radius:20px;padding:7px 10px;font-size:11px}.filter.active{color:var(--cyan);border-color:#58e6ff66;background:#58e6ff12}.note-list{display:flex;flex-direction:column;gap:8px;max-height:540px;overflow:auto;padding-right:3px}.note-item{border:1px solid transparent;background:#ffffff05;border-radius:13px;padding:13px;text-align:left;color:var(--text);width:100%;transition:.2s}.note-item:hover{background:#ffffff0a;border-color:var(--line)}.note-item.active{background:#58e6ff0c;border-color:#58e6ff66}.note-item-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.note-item-title{font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pin-mark{color:var(--yellow);font-size:12px}.note-preview{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.note-meta{font-size:10px;color:#77839f;margin-top:9px;display:flex;justify-content:space-between;gap:6px}
+.editor{padding:22px;min-height:440px}.editor-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.editor-top h3{font-size:17px}.actions{display:flex;gap:7px;flex-wrap:wrap}.icon-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:#ffffff08;color:var(--muted);font-size:15px}.icon-btn:hover{color:var(--cyan);border-color:#58e6ff66}.editor input,.editor textarea,.editor select{width:100%;border:1px solid var(--line);background:#0c1226;color:var(--text);border-radius:12px;padding:13px;outline:none}.editor input{font:600 23px "Space Grotesk";letter-spacing:-.5px;margin-bottom:12px}.editor textarea{min-height:255px;resize:vertical;line-height:1.75;font-size:14px}.editor select{margin-top:12px;max-width:220px}.editor input::placeholder,.editor textarea::placeholder{color:#64708d}.editor-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:13px;color:var(--muted);font-size:11px}.editor-foot .save-state{color:var(--green)}
+.empty{padding:35px 12px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}.empty-icon{font-size:34px;margin-bottom:12px}.hidden{display:none!important}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.info-card{padding:17px}.info-card strong{display:block;font:600 22px "Space Grotesk";margin-top:8px}.info-card span{font-size:11px;color:var(--muted)}
+.footer{margin:55px 0 25px;text-align:center;border-top:1px solid var(--line);padding:24px;color:var(--muted);font-size:12px}.footer strong{color:var(--cyan)}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#17223c;border:1px solid var(--line);padding:12px 17px;border-radius:12px;font-size:13px;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s,transform .65s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-art{height:160px}.note-orb{width:125px;height:125px;border-radius:35px;font-size:55px}.workspace{grid-template-columns:1fr}.sidebar{position:static}.note-list{max-height:300px}.editor{min-height:380px}}
+@media(max-width:560px){.wrap{width:calc(100% - 26px)}.nav{width:calc(100% - 20px);padding:12px}.navlinks{gap:12px}.navlinks a{font-size:11px}.brand{font-size:14px}.hero{padding-top:42px}h1{letter-spacing:-2px}.toolbar{flex-wrap:wrap}.search{flex-basis:100%}.toolbar .btn{flex:1}.editor{padding:15px}.editor input{font-size:20px}.editor textarea{min-height:220px}.info-grid{grid-template-columns:1fr 1fr}.info-card:last-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="brand">NOTES<span> / </span>STUDIO</div>
+  <div class="navlinks"><a href="#workspace">My Notes</a><a href="#insights">Overview</a><a href="#about">About</a></div>
+</nav>
+<main class="wrap">
+  <section class="hero reveal">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> YOUR THOUGHTS, ORGANIZED</div>
+      <h1>Capture ideas.<br><span class="gradient">Keep them close.</span></h1>
+      <p>A focused digital notebook for your thoughts, plans and everyday ideas. Create, search, pin and organize notes — saved automatically in this browser.</p>
+      <div class="toolbar">
+        <button class="btn" id="newNoteBtn">＋ New note</button>
+        <button class="btn secondary" id="exportAllBtn">↓ Export notes</button>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="note-orb">✎</div></div>
+  </section>
+
+  <section id="workspace" class="reveal">
+    <div class="section-title"><div><div class="eyebrow">PERSONAL WORKSPACE</div><h2>Your notebook</h2></div><span class="small" id="storageLabel">Saved on this device</span></div>
+    <div class="workspace">
+      <aside class="glass sidebar">
+        <div class="side-head"><h3>All notes</h3><span class="count" id="noteCount">0 notes</span></div>
+        <div class="search"><input id="searchInput" type="search" placeholder="Search your notes..." aria-label="Search notes"></div>
+        <div class="filter-row" style="margin-top:12px">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="pinned">★ Pinned</button>
+          <button class="filter" data-filter="Personal">Personal</button>
+          <button class="filter" data-filter="Work">Work</button>
+          <button class="filter" data-filter="Study">Study</button>
+        </div>
+        <div class="note-list" id="noteList"><div class="empty"><div class="empty-icon">✧</div>Your notes will appear here.<br>Create your first note to get started.</div></div>
+      </aside>
+
+      <section class="glass editor" aria-label="Note editor">
+        <div id="editorContent">
+          <div class="editor-top"><h3 id="editorHeading">Create a note</h3><div class="actions">
+            <button class="icon-btn" id="pinBtn" title="Pin note" aria-label="Pin note">☆</button>
+            <button class="icon-btn" id="deleteBtn" title="Delete note" aria-label="Delete note">⌫</button>
+          </div></div>
+          <input id="noteTitle" maxlength="100" placeholder="Untitled note..." aria-label="Note title">
+          <textarea id="noteBody" maxlength="20000" placeholder="Start writing your thoughts here..." aria-label="Note content"></textarea>
+          <select id="noteCategory" aria-label="Note category">
+            <option value="Personal">Personal</option><option value="Work">Work</option><option value="Study">Study</option><option value="Ideas">Ideas</option><option value="Other">Other</option>
+          </select>
+          <div class="editor-foot"><span id="wordCount">0 words · 0 characters</span><span class="save-state" id="saveState">Ready</span></div>
+        </div>
+        <div id="noSelection" class="empty hidden"><div class="empty-icon">📝</div><strong>No note selected</strong><br>Choose a note from the list or create a new one.</div>
+      </section>
+    </div>
+  </section>
+
+  <section id="insights" class="reveal">
+    <div class="section-title"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Notebook overview</h2></div><span class="small">Stored locally</span></div>
+    <div class="info-grid">
+      <article class="glass info-card"><span>TOTAL NOTES</span><strong id="totalNotes">0</strong></article>
+      <article class="glass info-card"><span>PINNED NOTES</span><strong id="pinnedNotes">0</strong></article>
+      <article class="glass info-card"><span>WORDS WRITTEN</span><strong id="totalWords">0</strong></article>
+    </div>
+  </section>
+
+  <section id="about" class="glass" style="padding:20px;margin-top:18px">
+    <div class="eyebrow">PRIVATE BY DESIGN</div>
+    <h3 style="margin:8px 0">Your notes stay in your browser.</h3>
+    <p class="muted" style="font-size:13px;line-height:1.8;margin:0">This app uses your browser's LocalStorage. It does not require an account and does not send note contents to a server. Notes are only available in the same browser and device unless you export them. Clearing browser data may erase saved notes, so export important notes as a backup.</p>
+  </section>
+
+  <footer class="footer">
+    <div>Think clearly. Write freely.</div>
+    <p>© <span id="year"></span> <strong id="siteName">Your Website Name</strong> · Notes saved locally</p>
+    <div class="small">Your website name goes here — edit the text in the JavaScript to customize it.</div>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const STORAGE_KEY="notesStudio.notes.v1";
+const $=id=>document.getElementById(id);
+let notes=loadNotes(),activeId=null,activeFilter="all",searchTerm="",saveTimer=null;
+function loadNotes(){try{const x=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");return Array.isArray(x)?x.filter(n=>n&&typeof n.id==="number"&&typeof n.title==="string"&&typeof n.body==="string"):[]}catch{return[]}}
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(notes));$("saveState").textContent="Saved locally";return true}catch{$("saveState").textContent="Storage unavailable";notify("Browser storage is full or unavailable. Export your notes.");return false}}
+function notify(message){const t=$("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2300)}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function words(s){const v=s.trim();return v?v.split(/\s+/).length:0}
+function stamp(date){return new Date(date).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}
+function activeNote(){return notes.find(n=>n.id===activeId)||null}
+function updateCounts(){const totalWords=notes.reduce((sum,n)=>sum+words(n.title+" "+n.body),0);$("noteCount").textContent=notes.length+" "+(notes.length===1?"note":"notes");$("totalNotes").textContent=notes.length;$("pinnedNotes").textContent=notes.filter(n=>n.pinned).length;$("totalWords").textContent=totalWords.toLocaleString()}
+function visibleNotes(){return notes.filter(n=>{const matchFilter=activeFilter==="all"||(activeFilter==="pinned"?n.pinned:n.category===activeFilter);const q=searchTerm.toLowerCase();return matchFilter&&(!q||(n.title+" "+n.body+" "+n.category).toLowerCase().includes(q))}).sort((a,b)=>Number(b.pinned)-Number(a.pinned)||b.updatedAt-a.updatedAt)}
+function renderList(){const list=$("noteList"),items=visibleNotes();if(!items.length){list.innerHTML='<div class="empty">No matching notes.<br>Create a new note or change your search.</div>'}else{list.innerHTML=items.map(n=>`<button class="note-item ${n.id===activeId?"active":""}" data-id="${n.id}"><div class="note-item-top"><span class="note-item-title">${escapeHTML(n.title||"Untitled note")}</span>${n.pinned?'<span class="pin-mark">★</span>':""}</div><div class="note-preview">${escapeHTML(n.body||"No additional text yet.")}</div><div class="note-meta"><span>${escapeHTML(n.category)}</span><span>${stamp(n.updatedAt)}</span></div></button>`).join("");list.querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>selectNote(Number(b.dataset.id))))}updateCounts()}
+function showEditor(show){$("editorContent").classList.toggle("hidden",!show);$("noSelection").classList.toggle("hidden",show)}
+function selectNote(id){flushSave();activeId=id;const n=activeNote();if(!n){showEditor(false);renderList();return}showEditor(true);$("editorHeading").textContent="Edit note";$("noteTitle").value=n.title;$("noteBody").value=n.body;$("noteCategory").value=n.category;$("pinBtn").textContent=n.pinned?"★":"☆";$("pinBtn").title=n.pinned?"Unpin note":"Pin note";$("saveState").textContent="Saved locally";updateWordCount();renderList()}
+function createNote(){flushSave();const now=Date.now(),n={id:now,title:"",body:"",category:"Personal",pinned:false,createdAt:now,updatedAt:now};notes.unshift(n);activeId=n.id;persist();selectNote(n.id);$("noteTitle").focus();renderList();notify("New note created.")}
+function flushSave(){if(saveTimer){clearTimeout(saveTimer);saveTimer=null;saveActiveNote()}}
+function saveActiveNote(){const n=activeNote();if(!n)return;n.title=$("noteTitle").value;n.body=$("noteBody").value;n.category=$("noteCategory").value;n.updatedAt=Date.now();persist();updateWordCount();renderList()}
+function scheduleSave(){const n=activeNote();if(!n)return;$("saveState").textContent="Saving…";if(saveTimer)clearTimeout(saveTimer);saveTimer=setTimeout(()=>{saveTimer=null;saveActiveNote()},350)}
+function updateWordCount(){const text=$("noteBody").value;$("wordCount").textContent=words(text)+" words · "+text.length+" characters"}
+function deleteActive(){const n=activeNote();if(!n)return;if(!confirm("Delete this note? This action cannot be undone."))return;notes=notes.filter(x=>x.id!==activeId);activeId=null;persist();showEditor(false);renderList();notify("Note deleted.")}
+function exportNotes(){if(!notes.length){notify("There are no notes to export.");return}const data=JSON.stringify(notes,null,2),blob=new Blob([data],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="notes-studio-backup.json";a.click();URL.revokeObjectURL(url);notify("Notes backup exported.")}
+$("newNoteBtn").addEventListener("click",createNote);
+$("noteTitle").addEventListener("input",scheduleSave);$("noteBody").addEventListener("input",()=>{updateWordCount();scheduleSave()});$("noteCategory").addEventListener("change",scheduleSave);
+$("pinBtn").addEventListener("click",()=>{const n=activeNote();if(!n)return;n.pinned=!n.pinned;n.updatedAt=Date.now();persist();$("pinBtn").textContent=n.pinned?"★":"☆";$("pinBtn").title=n.pinned?"Unpin note":"Pin note";renderList();notify(n.pinned?"Note pinned.":"Note unpinned.")});
+$("deleteBtn").addEventListener("click",deleteActive);$("exportAllBtn").addEventListener("click",()=>{flushSave();exportNotes()});
+$("searchInput").addEventListener("input",e=>{searchTerm=e.target.value;renderList()});
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));renderList()}));
+window.addEventListener("beforeunload",flushSave);
+$("year").textContent=new Date().getFullYear();$("siteName").textContent="Your Website Name";
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+renderList();if(notes.length)selectNote(visibleNotes()[0]?.id??notes[0].id);else showEditor(false);
+</script>
+</body>
+</html>
